@@ -1,0 +1,6 @@
+FAKE_PAYMENTS=1
+ADMIN_TOKEN=change-me
+SECRET_KEY=change-me-to-32-or-more-random-characters
+BASE_URL=http://localhost:8787
+# BREVO_API_KEY=
+# ANTHROPIC_API_KEY=
