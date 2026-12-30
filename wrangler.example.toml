@@ -1,0 +1,38 @@
+# Copy to wrangler.toml and fill in your own values. wrangler.toml is not committed.
+name = "deedo"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+# account_id = "your Cloudflare account ID"
+# routes = [{ pattern = "donate.example.org", custom_domain = true }]
+
+# CSS, JS and the font licence. Requests that match a file are served directly; the rest reach the worker.
+[assets]
+directory = "./public"
+
+[vars]
+BASE_URL = "https://donate.example.org"
+FROM_EMAIL = "receipts@example.org"
+FROM_NAME = "Deedo"
+CLAUDE_MODEL = "claude-sonnet-5-5"
+# "1" skips Razorpay entirely. Only for local testing; set it in .dev.vars, never here.
+FAKE_PAYMENTS = "0"
+# Only for "Connect with Razorpay", which needs a Razorpay partner app.
+# RZP_CLIENT_ID = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "deedo"
+database_id = "the ID printed by: wrangler d1 create deedo"
+
+# Uploaded photos, logos, signatures and seals (public, under u/) and Form 114 certificates (private, under certs/).
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "deedo-files"
+
+# Daily reminders, at 9 AM IST.
+[triggers]
+crons = ["30 3 * * *"]
+
+[observability]
+enabled = true
